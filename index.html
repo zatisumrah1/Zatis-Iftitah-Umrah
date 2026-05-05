@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Ilmu & Wawasan</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #f5e6d3; /* cream */
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .container {
+      text-align: center;
+      background: #fff8f0;
+      border: 3px solid #5a3e2b; /* coklat tua */
+      border-radius: 20px;
+      padding: 30px;
+      width: 350px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+    }
+
+    h1 {
+      color: #5a3e2b;
+    }
+
+    p {
+      color: #6b4c35;
+    }
+
+    .buttons {
+      margin-top: 20px;
+      position: relative;
+      height: 100px;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 16px;
+      position: absolute;
+    }
+
+    #yesBtn {
+      background-color: #5a3e2b;
+      color: white;
+      left: 50%;
+      transform: translateX(-120%);
+    }
+
+    #noBtn {
+      background-color: #d2b48c;
+      color: #5a3e2b;
+      left: 50%;
+      transform: translateX(20%);
+    }
+
+    .message {
+      margin-top: 20px;
+      font-weight: bold;
+      color: #5a3e2b;
+      display: none;
+    }
+
+    .stickers {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="stickers">📚✨🧠</div>
+  <h1>Perluas Wawasan!</h1>
+  <p>Mau belajar dan menambah ilmu hari ini?</p>
+
+  <div class="buttons">
+    <button id="yesBtn">Mau</button>
+    <button id="noBtn">Tidak</button>
+  </div>
+
+  <div class="message" id="messageBox">
+    🌟 Hebat! Setiap ilmu yang kamu pelajari hari ini akan membuka pintu masa depanmu. Terus semangat belajar! 📖✨
+  </div>
+</div>
+
+<script>
+  const noBtn = document.getElementById("noBtn");
+  const yesBtn = document.getElementById("yesBtn");
+  const messageBox = document.getElementById("messageBox");
+
+  // Tombol "Tidak" kabur
+  noBtn.addEventListener("mouseover", () => {
+    const container = document.querySelector(".buttons");
+    const maxX = container.offsetWidth - noBtn.offsetWidth;
+    const maxY = container.offsetHeight - noBtn.offsetHeight;
+
+    const randomX = Math.random() * maxX;
+    const randomY = Math.random() * maxY;
+
+    noBtn.style.left = randomX + "px";
+    noBtn.style.top = randomY + "px";
+  });
+
+  // Tombol "Mau"
+  yesBtn.addEventListener("click", () => {
+    messageBox.style.display = "block";
+  });
+</script>
+
+</body>
+</html>
